@@ -1,0 +1,8 @@
+Flask
+youtube-transcript-api
+deep-translator
+langdetect
+transformers
+langchain
+faiss-cpu
+torch

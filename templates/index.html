@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube Transcript Summarizer</title>
+</head>
+<body>
+<h1>YouTube Transcript Summarizer & QA</h1>
+
+<!-- Video URL Form -->
+<form method="POST">
+    <label for="video_url">YouTube Video URL:</label>
+    <input type="text" id="video_url" name="video_url" required>
+    <button type="submit">Process</button>
+</form>
+
+{% if transcript %}
+<h2>Transcript</h2>
+<p>{{ transcript }}</p>
+{% endif %}
+
+{% if summary %}
+<h2>Summary</h2>
+<p>{{ summary }}</p>
+{% endif %}
+
+{% if transcript %}
+<!-- QA Section -->
+<hr>
+<h2>Ask Questions About the Transcript</h2>
+<form action="/ask" method="post">
+    <label for="question">Your Question:</label>
+    <input type="text" id="question" name="question" required>
+    <button type="submit">Ask</button>
+</form>
+{% endif %}
+
+{% if answer %}
+<h3>Answer:</h3>
+<p>{{ answer }}</p>
+{% endif %}
+
+{% if error %}
+<p style="color:red;">Error: {{ error }}</p>
+{% endif %}
+</body>
+</html>
