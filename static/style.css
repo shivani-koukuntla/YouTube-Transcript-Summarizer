@@ -1,27 +1,773 @@
-body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    background-color: #f4f4f4;
+/* ==========================================================
+   YouTube AI Assistant using RAG
+   style.css
+
+   Author : Shivani
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-h1 {
-    color: #333;
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#f4f7fb;
+
+    color:#1e293b;
+
+    line-height:1.7;
+
 }
 
-form {
-    margin-bottom: 20px;
+/* ========================================================== */
+
+.container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:40px 0;
+
 }
 
-input[type="text"] {
-    width: 60%;
-    padding: 8px;
-    margin-right: 10px;
+/* ========================================================== */
+/* Header */
+/* ========================================================== */
+
+header{
+
+    text-align:center;
+
+    color:white;
+
+    padding:50px;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+    );
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+    margin-bottom:35px;
+
 }
 
-button {
-    padding: 8px 15px;
-    background-color: #5cb85c;
-    color: white;
-    border: none;
-    cursor: pointer;
+header h1{
+
+    font-size:40px;
+
+    margin-bottom:15px;
+
+    font-weight:700;
+
 }
+
+header p{
+
+    font-size:18px;
+
+    opacity:.95;
+
+}
+
+/* ========================================================== */
+/* Cards */
+/* ========================================================== */
+
+.card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ========================================================== */
+
+.card h2{
+
+    color:#1e3a8a;
+
+    margin-bottom:18px;
+
+    font-size:25px;
+
+}
+
+/* ========================================================== */
+/* Form */
+/* ========================================================== */
+
+form{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+input[type=text]{
+
+    flex:1;
+
+    padding:15px;
+
+    font-size:16px;
+
+    border:2px solid #cbd5e1;
+
+    border-radius:12px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+input[type=text]:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 12px rgba(37,99,235,.2);
+
+}
+
+/* ========================================================== */
+/* Buttons */
+/* ========================================================== */
+
+button{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:15px 28px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+button:hover{
+
+    background:#1d4ed8;
+
+}
+
+.copy-btn{
+
+    background:#0f766e;
+
+}
+
+.copy-btn:hover{
+
+    background:#115e59;
+
+}
+
+.download-btn{
+
+    text-decoration:none;
+
+    display:inline-block;
+
+    background:#16a34a;
+
+    color:white;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.download-btn:hover{
+
+    background:#15803d;
+
+}
+
+/* ========================================================== */
+
+.section-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+/* ========================================================== */
+
+.content-box{
+
+    background:#f8fafc;
+
+    border-left:6px solid #2563eb;
+
+    border-radius:12px;
+
+    padding:22px;
+
+    white-space:pre-wrap;
+
+    max-height:450px;
+
+    overflow:auto;
+
+    font-size:15px;
+
+}
+
+/* ========================================================== */
+/* Error */
+/* ========================================================== */
+
+.error-box{
+
+    background:#fee2e2;
+
+    color:#991b1b;
+
+    border-left:6px solid #dc2626;
+
+    padding:18px;
+
+    border-radius:10px;
+
+    margin-bottom:30px;
+
+    font-weight:600;
+
+}
+
+/* ========================================================== */
+/* Loading */
+/* ========================================================== */
+
+.loading{
+
+    text-align:center;
+
+    margin:40px;
+
+}
+
+.loader{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    border:7px solid #dbeafe;
+
+    border-top:7px solid #2563eb;
+
+    margin:auto;
+
+    animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+.loading p{
+
+    margin-top:20px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+.loading small{
+
+    display:block;
+
+    margin-top:10px;
+
+    color:#64748b;
+
+    line-height:1.8;
+
+}
+
+/* ========================================================== */
+/* Ask AI Section */
+/* ========================================================== */
+
+#questionForm{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:15px;
+
+    flex-wrap:wrap;
+
+}
+
+#questionForm input{
+
+    flex:1;
+
+}
+
+/* ========================================================== */
+/* Answer Box */
+/* ========================================================== */
+
+#answerContent{
+
+    background:#eff6ff;
+
+    border-left:6px solid #2563eb;
+
+    font-size:16px;
+
+    line-height:1.9;
+
+}
+
+/* ========================================================== */
+/* Retrieved Context */
+/* ========================================================== */
+
+.context-box{
+
+    background:#f8fafc;
+
+    border-left:6px solid #0f766e;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    white-space:pre-wrap;
+
+    max-height:350px;
+
+    overflow-y:auto;
+
+    font-size:14px;
+
+    color:#334155;
+
+}
+
+/* ========================================================== */
+/* Footer */
+/* ========================================================== */
+
+footer{
+
+    margin-top:50px;
+
+    text-align:center;
+
+    color:#64748b;
+
+    padding:30px 0;
+
+}
+
+footer hr{
+
+    margin-bottom:25px;
+
+    border:none;
+
+    border-top:1px solid #d1d5db;
+
+}
+
+footer p{
+
+    margin:8px 0;
+
+    font-size:15px;
+
+}
+
+/* ========================================================== */
+/* Icons */
+/* ========================================================== */
+
+i{
+
+    margin-right:8px;
+
+}
+
+/* ========================================================== */
+/* Links */
+/* ========================================================== */
+
+a{
+
+    color:inherit;
+
+}
+
+a:hover{
+
+    text-decoration:none;
+
+}
+
+/* ========================================================== */
+/* Scrollbar */
+/* ========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#e2e8f0;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* ========================================================== */
+/* Smooth Animation */
+/* ========================================================== */
+
+.card,
+button,
+.download-btn,
+.copy-btn{
+
+    transition:all .3s ease;
+
+}
+
+button:hover,
+.download-btn:hover,
+.copy-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+
+}
+
+.content-box{
+
+    animation:fadeIn .5s ease-in-out;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ========================================================== */
+/* Responsive */
+/* ========================================================== */
+
+@media(max-width:992px){
+
+    header h1{
+
+        font-size:34px;
+
+    }
+
+    .section-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .container{
+
+        width:95%;
+
+        padding:20px 0;
+
+    }
+
+    header{
+
+        padding:35px 20px;
+
+    }
+
+    header h1{
+
+        font-size:30px;
+
+    }
+
+    header p{
+
+        font-size:16px;
+
+    }
+
+    form{
+
+        flex-direction:column;
+
+    }
+
+    input[type=text]{
+
+        width:100%;
+
+    }
+
+    button{
+
+        width:100%;
+
+    }
+
+    .download-btn{
+
+        width:100%;
+
+        text-align:center;
+
+        margin-top:10px;
+
+    }
+
+    .section-header{
+
+        gap:15px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    header h1{
+
+        font-size:26px;
+
+    }
+
+    .card{
+
+        padding:18px;
+
+    }
+
+    .card h2{
+
+        font-size:20px;
+
+    }
+
+    .content-box{
+
+        font-size:14px;
+
+    }
+
+}
+
+/* ========================================================== */
+/* Utility Classes */
+/* ========================================================== */
+
+.hidden{
+
+    display:none;
+
+}
+
+.center{
+
+    text-align:center;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.text-success{
+
+    color:#15803d;
+
+}
+
+.text-danger{
+
+    color:#dc2626;
+
+}
+
+.text-primary{
+
+    color:#2563eb;
+
+}
+
+.text-muted{
+
+    color:#64748b;
+
+}
+
+/* Toast Notification */
+
+.toast{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+    display:none;
+
+    z-index:9999;
+
+}
+
+.success{
+
+    background:#16a34a;
+
+}
+
+.error{
+
+    background:#dc2626;
+
+}
+
+/* ========================================================== */
+/* End of File */
+/* ========================================================== */

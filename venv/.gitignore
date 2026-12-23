@@ -1,0 +1,59 @@
+# Python
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+
+venv/
+.venv/
+env/
+
+# IDE
+
+.vscode/
+.idea/
+
+# macOS
+
+.DS_Store
+
+# Logs
+
+*.log
+
+# Flask
+
+instance/
+.webassets-cache
+
+# Models
+
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+# HuggingFace Cache
+
+.cache/
+huggingface/
+
+# FAISS Index
+
+vectorstore/
+
+# Environment
+
+.env
+
+# Jupyter
+
+.ipynb_checkpoints
+
+# Build
+
+build/
+dist/

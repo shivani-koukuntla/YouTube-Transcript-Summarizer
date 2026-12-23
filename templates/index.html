@@ -1,47 +1,456 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>YouTube Transcript Summarizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YouTube AI Assistant using RAG</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 </head>
+
 <body>
-<h1>YouTube Transcript Summarizer & QA</h1>
 
-<!-- Video URL Form -->
-<form method="POST">
-    <label for="video_url">YouTube Video URL:</label>
-    <input type="text" id="video_url" name="video_url" required>
-    <button type="submit">Process</button>
-</form>
+<div class="container">
 
-{% if transcript %}
-<h2>Transcript</h2>
-<p>{{ transcript }}</p>
-{% endif %}
+    <!-- ========================= -->
+    <!-- Header -->
+    <!-- ========================= -->
 
-{% if summary %}
-<h2>Summary</h2>
-<p>{{ summary }}</p>
-{% endif %}
+    <header>
 
-{% if transcript %}
-<!-- QA Section -->
-<hr>
-<h2>Ask Questions About the Transcript</h2>
-<form action="/ask" method="post">
-    <label for="question">Your Question:</label>
-    <input type="text" id="question" name="question" required>
-    <button type="submit">Ask</button>
-</form>
-{% endif %}
+        <h1>
 
-{% if answer %}
-<h3>Answer:</h3>
-<p>{{ answer }}</p>
-{% endif %}
+            <i class="fa-brands fa-youtube"></i>
 
-{% if error %}
-<p style="color:red;">Error: {{ error }}</p>
-{% endif %}
+            YouTube AI Assistant
+
+        </h1>
+
+        <p>
+
+            Generate intelligent summaries and ask questions using
+            <strong>Retrieval-Augmented Generation (RAG)</strong>
+
+        </p>
+
+    </header>
+
+
+    <!-- ========================= -->
+    <!-- Video Form -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <h2>
+
+            <i class="fa-solid fa-link"></i>
+
+            Enter YouTube URL
+
+        </h2>
+
+        <form method="POST"
+              action="/"
+              id="videoForm">
+
+            <input
+
+                    type="text"
+
+                    name="video_url"
+
+                    placeholder="https://www.youtube.com/watch?v=..."
+
+                    required
+
+            >
+
+            <button
+                    type="submit"
+                    id="processBtn">
+
+                <i class="fa-solid fa-robot"></i>
+
+                Process Video
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- Loading -->
+    <!-- ========================= -->
+
+    <div
+            class="loading"
+
+            id="loadingSection"
+
+            style="display:none;">
+
+        <div class="loader"></div>
+
+        <p>
+
+            Processing video...
+
+        </p>
+
+        <small>
+
+            • Fetching transcript<br>
+
+            • Translating (if required)<br>
+
+            • Creating embeddings<br>
+
+            • Building FAISS index<br>
+
+            • Generating summary
+
+        </small>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- Error -->
+    <!-- ========================= -->
+
+    {% if error %}
+
+    <div class="error-box">
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- ========================= -->
+    <!-- Transcript -->
+    <!-- ========================= -->
+
+    {% if transcript %}
+
+    <section class="card">
+
+        <div class="section-header">
+
+            <h2>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Transcript
+
+            </h2>
+
+            <div>
+
+                <button
+
+                        class="copy-btn"
+
+                        onclick="copyText('transcriptContent')">
+
+                    <i class="fa-regular fa-copy"></i>
+
+                    Copy
+
+                </button>
+
+                <a
+
+                        href="/download/transcript"
+
+                        class="download-btn">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div
+
+                class="content-box"
+
+                id="transcriptContent">
+
+            {{ transcript }}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+
+    <!-- ========================= -->
+    <!-- Summary -->
+    <!-- ========================= -->
+
+    {% if summary %}
+
+    <section class="card">
+
+        <div class="section-header">
+
+            <h2>
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                AI Summary
+
+            </h2>
+
+            <div>
+
+                <button
+
+                        class="copy-btn"
+
+                        onclick="copyText('summaryContent')">
+
+                    <i class="fa-regular fa-copy"></i>
+
+                    Copy
+
+                </button>
+
+                <a
+
+                        href="/download/summary"
+
+                        class="download-btn">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div
+
+                class="content-box"
+
+                id="summaryContent">
+
+            {{ summary }}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+        <!-- ========================= -->
+    <!-- Ask AI -->
+    <!-- ========================= -->
+
+    {% if transcript %}
+
+    <section class="card">
+
+        <h2>
+
+            <i class="fa-solid fa-comments"></i>
+
+            Ask AI About This Video
+
+        </h2>
+
+        <form
+
+                action="/ask"
+
+                method="POST"
+
+                id="questionForm">
+
+            <input
+
+                    type="text"
+
+                    name="question"
+
+                    placeholder="Example: What is Retrieval-Augmented Generation?"
+
+                    required>
+
+            <button
+
+                    type="submit"
+
+                    id="askBtn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Ask AI
+
+            </button>
+
+        </form>
+
+    </section>
+
+    {% endif %}
+
+
+
+    <!-- ========================= -->
+    <!-- AI Answer -->
+    <!-- ========================= -->
+
+    {% if answer %}
+
+    <section class="card">
+
+        <div class="section-header">
+
+            <h2>
+
+                🤖 AI Answer
+
+            </h2>
+
+            <button
+
+                    class="copy-btn"
+
+                    onclick="copyText('answerContent')">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy
+
+            </button>
+
+        </div>
+
+        <div
+
+                class="content-box"
+
+                id="answerContent">
+
+            {{ answer }}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+
+    <!-- ========================= -->
+    <!-- Retrieved Context -->
+    <!-- ========================= -->
+
+    {% if context %}
+
+    <section class="card">
+
+        <h2>
+
+            <i class="fa-solid fa-database"></i>
+
+            Retrieved Context (RAG)
+
+        </h2>
+
+        <div class="content-box">
+
+            {{ context }}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+
+    <!-- ========================= -->
+    <!-- Footer -->
+    <!-- ========================= -->
+
+    <footer>
+
+        <hr>
+
+        <p>
+
+            🎥 <strong>YouTube AI Assistant using Retrieval-Augmented Generation (RAG)</strong>
+
+        </p>
+
+        <p>
+
+            Built with
+
+            Flask •
+
+            LangChain •
+
+            Hugging Face •
+
+            FAISS •
+
+            Sentence Transformers
+
+        </p>
+
+        <p>
+
+            Developed by <strong>Shivani</strong>
+
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
 </body>
+
 </html>
