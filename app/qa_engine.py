@@ -21,7 +21,7 @@ from transformers import (
 
 from langchain_huggingface import HuggingFacePipeline
 
-from config import (
+from .config import (
     QA_MODEL,
     QA_MAX_LENGTH
 )

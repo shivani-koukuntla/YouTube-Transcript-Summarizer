@@ -10,6 +10,13 @@ All AI models and application constants are defined here.
 # ==========================
 
 # Summarization Model
+
+import os
+
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "local-development-secret-change-before-deployment"
+)
 SUMMARY_MODEL = "facebook/bart-large-cnn"
 
 # Question Answering Model

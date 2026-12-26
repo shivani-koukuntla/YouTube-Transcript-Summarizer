@@ -29,7 +29,7 @@ from langchain_community.vectorstores import (
 
 )
 
-from config import (
+from .config import (
 
     EMBEDDING_MODEL,
 
